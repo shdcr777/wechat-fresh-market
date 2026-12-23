@@ -1,0 +1,16 @@
+<import src="../../lib/ui.wxml"/>
+
+<view class="wrap">
+  <view class="brand"><image class="symbol" src="/images/ui/Sprout.png"/><view class="h2">生鲜超市</view><view class="muted">微信小程序开发 · 课程作品</view></view>
+  <view class="panel pad">
+    <view class="h3 space">关于项目</view>
+    <view>从搜索和挑选食材，到收藏、加购和确认订单，体验一次完整的生鲜选购流程。</view>
+    <view class="rule muted">本项目用于课程演示。订单为模拟下单，无真实交易或配送。请使用演示收货信息。</view>
+  </view>
+  <view class="panel pad">
+    <view class="h3 space">项目资料</view>
+    <view>微信原生小程序 · 云开发</view>
+    <view class="muted gap">课程项目小组　·　2025 年 11 月</view>
+  </view>
+</view>
+

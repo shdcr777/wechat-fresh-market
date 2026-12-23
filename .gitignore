@@ -1,0 +1,16 @@
+project.config.json
+project.private.config.json
+miniprogram/env.local.js
+node_modules/
+miniprogram_npm/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

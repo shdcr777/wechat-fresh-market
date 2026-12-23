@@ -1,0 +1,35 @@
+<import src="../../lib/ui.wxml"/>
+
+<view class="wrap with-dock" wx:if="{{products.length}}">
+  <view class="between space">
+    <view class="h2">已加购 {{cartCount}} 件</view>
+    <button class="accent" bindtap="edit">{{editing?'完成':'管理'}}</button>
+  </view>
+  <view class="muted space" wx:if="{{offline}}">暂时无法更新商品，下拉刷新后再试</view>
+  <view class="panel items">
+    <view class="row item" wx:for="{{products}}" wx:key="_id">
+      <view class="check" bindtap="toggle" data-id="{{item._id}}" role="checkbox" aria-checked="{{item.marked}}">
+        <view class="tick center {{item.marked?'on':''}}">{{item.marked?'✓':''}}</view>
+      </view>
+      <view class="thumb" data-id="{{item._id}}" bindtap="detail"><template is="photo" data="{{p:item,idx:index}}"/></view>
+      <view class="grow">
+        <view class="name ellipsis" data-id="{{item._id}}" bindtap="detail">{{item.name}}</view>
+        <view class="meta">{{item.unit || '件'}}<text class="danger" wx:if="{{item.stock != null && item.count > item.stock}}">　库存不足</text></view>
+        <view class="between purchase">
+          <text class="price"><text class="yuan">¥</text>{{item.priceText}}</text>
+          <text wx:if="{{item.unavailable}}" class="muted">{{item.unavailable}}</text>
+          <template wx:else is="stepper" data="{{p:item,n:item.count}}"/>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="dock">
+    <view class="row" bindtap="toggleAll"><view class="tick center {{all?'on':''}}">{{all?'✓':''}}</view>全选</view>
+    <button wx:if="{{editing}}" class="secondary" disabled="{{!selected.length}}" bindtap="remove"><text class="danger">删除 ({{selected.length}})</text></button>
+    <view wx:else class="row">
+      <view class="total">合计 <text class="price">¥{{amount}}</text></view>
+      <button class="primary" disabled="{{!count}}" bindtap="checkout">去结算 ({{count}})</button>
+    </view>
+  </view>
+</view>
+<template wx:else is="empty" data="{{icon:'ShoppingCart',title:'购物车还是空的',hint:'挑些新鲜食材，准备下一餐吧',label:'去逛逛'}}"/>

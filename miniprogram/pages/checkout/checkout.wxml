@@ -1,0 +1,27 @@
+<import src="../../lib/ui.wxml"/>
+
+<view class="wrap with-dock">
+  <view wx:if="{{loading}}" class="end">正在核对商品信息…</view>
+  <template wx:elif="{{error}}" is="empty" data="{{title:'订单加载失败',icon:'WifiOff',action:'load',label:'重试'}}"/>
+  <template wx:elif="{{!products.length}}" is="empty" data="{{title:'还没有选择商品',label:'去逛逛'}}"/>
+  <block wx:else>
+    <view class="panel pad row" bindtap="pick">
+      <image class="icon" src="/images/ui/MapPin.png"/>
+      <view class="addr grow" wx:if="{{address}}">
+        <view class="h3">{{address.region}}{{address.detail}}</view>
+        <view class="muted">{{address.name}}　{{address.phone}}</view>
+      </view>
+      <view wx:else class="addr grow name">选择收货地址</view>
+      <image class="mini" src="/images/ui/ChevronRightGray.png"/>
+    </view>
+    <template is="summary" data="{{products,count,amount}}"/>
+    <view class="panel pad">
+      <view class="between space"><text>结算方式</text><text class="accent">模拟下单</text></view>
+      <view class="muted">仅用于课程演示。提交后会保存订单和收货信息，不会扣款或实际配送。</view>
+    </view>
+    <view class="dock">
+      <view>合计　<text class="price">¥{{amount}}</text></view>
+      <button class="primary" bindtap="submit" disabled="{{busy}}" loading="{{busy}}">{{address?'提交模拟订单':'选择地址'}}</button>
+    </view>
+  </block>
+</view>

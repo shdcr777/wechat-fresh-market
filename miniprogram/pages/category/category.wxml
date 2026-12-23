@@ -1,0 +1,20 @@
+<import src="../../lib/catalog.wxml"/>
+<view class="catalog">
+  <view class="bar"><template is="search" data="{{draft,keyword,searching,history}}"/></view>
+  <view class="main">
+    <scroll-view class="rail" scroll-y scroll-into-view="c{{active}}">
+      <view id="call" class="cat {{active==='all'?'selected':''}}" bindtap="select">全部</view>
+      <view wx:for="{{cats}}" wx:key="_id" id="c{{item._id}}" class="cat {{active===item._id?'selected':''}}" data-id="{{item._id}}" bindtap="select">{{item.name}}</view>
+      <button wx:if="{{catError}}" class="link" bindtap="fetchCats">重试</button>
+    </scroll-view>
+    <view class="column grow">
+      <view class="between heading">
+        <text class="name">{{keyword?'搜索结果':'选购商品'}}</text>
+        <template is="sorter" data="{{sort}}"/>
+      </view>
+      <scroll-view class="grow" scroll-y scroll-top="{{top}}" bindscrolltolower="next" lower-threshold="160">
+        <template is="results" data="{{products,counts,loading,error,more,home,keyword}}"/>
+      </scroll-view>
+    </view>
+  </view>
+</view>

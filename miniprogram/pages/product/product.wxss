@@ -1,0 +1,9 @@
+swiper-item { height:100% }
+.gallery { position:relative; height:650rpx }
+.info { position:relative; margin-top:-68rpx }
+.info .price { font-size:52rpx }
+.label { margin:0 14rpx 0 0; font-size:24rpx }
+button.unfav { top:28rpx; right:28rpx; width:80rpx; height:80rpx }
+button.cart { width:108rpx; position:relative; font-size:22rpx }
+.badge { position:absolute; top:-4rpx; right:6rpx; min-width:30rpx; padding:0 6rpx; border-radius:24rpx; background:#ef5435; color:white; font-size:20rpx }
+.desc { color:#53665b; line-height:1.85; white-space:pre-wrap }

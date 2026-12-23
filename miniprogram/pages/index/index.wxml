@@ -1,0 +1,34 @@
+<import src="../../lib/catalog.wxml"/>
+<view class="location row" bindtap="chooseAddress">
+  <image class="icon" src="/images/ui/MapPin.png"/>
+  <text class="ellipsis">{{address || '选择配送地址'}}</text>
+  <image class="mini" src="/images/ui/ChevronDownGray.png"/>
+</view>
+<view class="sticky"><template is="search" data="{{draft,keyword,searching,history}}"/></view>
+<view class="home">
+  <block wx:if="{{!keyword}}">
+    <view class="hero" bindtap="fruits" hover-class="pressed">
+      <image class="photo" src="/images/ui/fruit.jpg" mode="aspectFill"/>
+      <view class="hero-copy">
+        <view class="kicker">FRESH PICKS</view>
+        <view class="hero-title">一口鲜甜</view>
+        <view class="hero-link row">逛逛鲜果 <image src="/images/ui/ArrowRight.png" class="mini"/></view>
+      </view>
+    </view>
+    <view class="quick row">
+      <button class="grow" wx:for="{{quick}}" wx:key="_id" bindtap="select" data-id="{{item._id}}">
+        <view class="circle center" style="background:{{item.bg}}"><image src="/images/ui/{{item.icon}}Food.png"/></view>
+        <view class="ellipsis">{{item.name}}</view>
+      </button>
+      <button class="grow" bindtap="select">
+        <view class="circle center"><image src="/images/ui/LayoutGridFood.png"/></view>全部分类
+      </button>
+    </view>
+    <button wx:if="{{catError}}" class="link" bindtap="fetchCats">重新加载分类</button>
+  </block>
+  <view class="between section">
+    <view class="row h2"><image class="icon" src="/images/ui/Sprout.png"/>{{keyword?'搜索结果':'今日鲜选'}}</view>
+    <template is="sorter" data="{{sort}}"/>
+  </view>
+  <template is="results" data="{{products,counts,loading,error,more,home,keyword}}"/>
+</view>

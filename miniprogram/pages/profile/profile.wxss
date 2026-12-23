@@ -1,0 +1,13 @@
+.profile { background:linear-gradient(155deg,#d3f3df 0,#f1f9e9 270rpx,#f6f8f6 540rpx); min-height:100vh }
+.identity { padding:40rpx 10rpx 48rpx }
+.identity .muted { margin-top:6rpx; font-size:24rpx }
+.avatar { width:128rpx; height:128rpx; margin-right:24rpx; border-radius:50%; background:white; border:6rpx solid #ffffff80 }
+.stats { text-align:center; padding:34rpx 0 }
+.stats .grow + .grow { border-left:1rpx solid #eaf0eb }
+.stats .h2 { font-size:40rpx; margin-bottom:4rpx }
+.links { padding:4rpx 30rpx }
+.cell { padding:26rpx 0; font-size:29rpx }
+.cell + .cell { border-top:1rpx solid #eff2ee }
+.tile { width:68rpx; height:68rpx; border-radius:22rpx; background:#ecf8f0; margin-right:22rpx }
+.cell .mini { margin-left:10rpx }
+button.exit { display:block; margin:38rpx auto; padding:16rpx 52rpx }

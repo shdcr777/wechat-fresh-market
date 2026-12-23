@@ -1,0 +1,61 @@
+<template name="empty">
+  <view class="empty">
+    <view class="empty-symbol"><image class="symbol" src="/images/ui/{{icon || 'ShoppingBasket'}}Empty.png"/></view>
+    <view class="h3">{{title}}</view>
+    <view wx:if="{{hint}}" class="muted">{{hint}}</view>
+    <button wx:if="{{label}}" class="primary compact" bindtap="{{action || 'shop'}}">{{label}}</button>
+  </view>
+</template>
+<template name="loading">
+  <view class="grid">
+    <view class="panel skeleton" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+      <view class="bone block"></view><view class="bone"></view><view class="bone short"></view>
+    </view>
+  </view>
+</template>
+<template name="photo">
+  <image wx:if="{{p.imgFileId && !p.broken}}" src="{{p.imgFileId}}" class="photo" mode="aspectFill" lazy-load binderror="imgError" data-section="{{section}}" data-index="{{idx}}" data-id="{{p._id}}"/>
+  <view wx:else class="photo center"><image class="symbol" src="/images/ui/LeafEmpty.png"/></view>
+</template>
+<template name="stepper">
+  <view class="row steps" catchtap="noop">
+    <button wx:if="{{n}}" class="step sub" data-id="{{p._id}}" data-delta="-1" bindtap="step" aria-label="减少一件">−</button>
+    <text wx:if="{{n}}" class="count">{{n}}</text>
+    <button class="step" disabled="{{p.stock != null && n >= p.stock}}" data-id="{{p._id}}" data-delta="1" bindtap="step" aria-label="加购{{p.name}}">+</button>
+  </view>
+</template>
+<template name="products">
+  <view class="{{listMode ? 'list-mode' : 'grid'}}">
+    <view wx:for="{{products}}" wx:key="_id" class="panel goods" data-id="{{item._id}}" bindtap="detail" hover-class="pressed">
+      <view class="cover">
+        <template is="photo" data="{{p:item,idx:index,section:section}}"/>
+        <view wx:if="{{item.unavailable}}" class="veil">{{item.unavailable}}</view>
+      </view>
+      <view class="caption">
+        <view class="name ellipsis">{{item.name}}</view>
+        <view class="meta row">
+          <text class="ellipsis">{{item.unit || '件'}}</text>
+          <text wx:if="{{item.tags.length}}" class="label ellipsis">{{item.tags[0]}}</text>
+        </view>
+        <view class="between purchase">
+          <text class="price"><text class="yuan">¥</text>{{item.priceText}}</text>
+          <template wx:if="{{!item.unavailable}}" is="stepper" data="{{p:item,n:counts[item._id] || 0}}"/>
+        </view>
+      </view>
+      <button wx:if="{{favorite}}" catchtap="remove" class="unfav center" data-id="{{item.favoriteId}}" aria-label="取消收藏">
+        <image class="icon" src="/images/ui/HeartOn.png"/>
+      </button>
+    </view>
+  </view>
+</template>
+<template name="summary">
+  <view class="panel pad">
+    <view class="h3">商品清单</view>
+    <view class="row order-line" wx:for="{{products}}" wx:key="_id">
+      <view class="thumb"><template is="photo" data="{{p:item,idx:index,section:section}}"/></view>
+      <view class="grow"><view class="name ellipsis">{{item.name}}</view><text class="muted">{{item.unit}}</text></view>
+      <view class="right"><view>¥{{item.priceText}}</view><text class="muted">× {{item.count}}</text></view>
+    </view>
+    <view class="between rule"><text class="muted">共 {{count}} 件</text><view>合计　<text class="price">¥{{amount}}</text></view></view>
+  </view>
+</template>

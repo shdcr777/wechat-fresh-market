@@ -1,0 +1,37 @@
+<import src="../../lib/ui.wxml"/>
+
+<view class="wrap with-dock">
+  <block wx:if="{{editing}}">
+    <view class="h2 space">{{form._id?'编辑地址':'新增地址'}}</view>
+    <view class="panel pad">
+      <view class="field row">收货人<input placeholder="姓名" maxlength="30" data-field="name" value="{{form.name}}" bindinput="update"/></view>
+      <view class="field row">手机号<input type="number" maxlength="11" placeholder="11 位手机号" data-field="phone" value="{{form.phone}}" bindinput="update"/></view>
+      <view class="field row">省市区<picker mode="region" data-field="region" bindchange="update"><view class="between">{{form.region || '请选择地区'}}<image class="mini" src="/images/ui/ChevronRightGray.png"/></view></picker></view>
+      <view class="field row">详细地址<input placeholder="街道、小区、楼栋门牌号" data-field="detail" value="{{form.detail}}" bindinput="update"/></view>
+      <view class="field between">设为默认地址<switch color="#10845a" data-field="isDefault" checked="{{form.isDefault}}" bindchange="update"/></view>
+    </view>
+    <view class="dock">
+      <button class="secondary" bindtap="close" disabled="{{busy}}">取消</button>
+      <button class="primary grow" bindtap="save" loading="{{busy}}" disabled="{{busy}}">保存{{choosing?'并使用':''}}</button>
+    </view>
+  </block>
+  <block wx:else>
+    <view wx:if="{{loading}}" class="end">正在加载地址…</view>
+    <template wx:elif="{{error}}" is="empty" data="{{icon:'WifiOff',title:'地址加载失败',label:'重试',action:'load'}}"/>
+    <template wx:elif="{{!list.length}}" is="empty" data="{{icon:'MapPin',title:'还没有收货地址',hint:'添加地址，方便下次选购'}}"/>
+    <view wx:elif="{{choosing}}" class="muted space">点击地址即可选择</view>
+    <view wx:for="{{list}}" wx:key="_id" class="panel pad">
+      <view bindtap="pick" data-index="{{index}}">
+        <view class="h3">{{item.region}}{{item.detail}}<text wx:if="{{item.isDefault}}" class="label">默认</text></view>
+        <view class="muted gap">{{item.name}}　{{item.phone}}</view>
+      </view>
+      <view class="between rule">
+        <button class="link" wx:if="{{!item.isDefault}}" bindtap="makeDefault" data-index="{{index}}">设为默认</button>
+        <view class="grow"></view>
+        <button class="muted" bindtap="edit" data-index="{{index}}">编辑</button>
+        <button class="muted danger" bindtap="remove" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+    <view class="dock" wx:if="{{!loading && !error}}"><button class="primary grow" bindtap="edit">＋ 新增收货地址</button></view>
+  </block>
+</view>

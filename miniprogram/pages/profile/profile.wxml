@@ -1,0 +1,28 @@
+<import src="../../lib/ui.wxml"/>
+
+<view class="profile">
+  <view class="wrap">
+    <view class="row identity" bindtap="login">
+      <view class="avatar center"><image class="symbol" src="/images/ui/UserRoundEmpty.png"/></view>
+      <view class="grow">
+        <view class="h2">{{nick}}</view>
+        <view class="muted">{{logged?'今天想吃点什么？':'登录后可查看收藏、地址和订单'}}</view>
+      </view>
+      <button wx:if="{{!logged}}" class="primary compact" loading="{{busy}}">登录</button>
+    </view>
+    <view class="panel row stats">
+      <view class="grow" wx:for="{{stats}}" wx:key="page" bindtap="enter" data-page="{{item.page}}">
+        <view class="h2">{{item.value}}</view><view class="muted">{{item.name}}</view>
+      </view>
+    </view>
+    <view class="panel links">
+      <view class="row cell" wx:for="{{links}}" wx:key="page" data-page="{{item.page}}" bindtap="enter" hover-class="pressed">
+        <view class="tile center"><image class="icon" src="/images/ui/{{item.icon}}.png"/></view>
+        <view class="grow">{{item.name}}</view>
+        <text wx:if="{{item.page==='orders'}}" class="muted">全部订单</text>
+        <image class="mini" src="/images/ui/ChevronRightGray.png"/>
+      </view>
+    </view>
+    <button wx:if="{{logged}}" class="exit muted" bindtap="logout">退出登录</button>
+  </view>
+</view>

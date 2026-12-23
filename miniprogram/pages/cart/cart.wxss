@@ -1,0 +1,9 @@
+.items { padding:0 22rpx }
+.item { padding:30rpx 0 }
+.item + .item { border-top:1rpx solid #eef2ef }
+.check { padding:30rpx 0 }
+.tick { border:2rpx solid #c3d0c7; border-radius:50%; width:40rpx; height:40rpx; margin-right:18rpx; font-size:26rpx }
+.tick.on { background:#10845a; color:white; border-color:#10845a }
+.thumb { width:164rpx; height:164rpx }
+.total { margin-right:24rpx; font-size:25rpx }
+.dock .primary { padding:0 30rpx }

@@ -1,0 +1,18 @@
+<import src="../../lib/ui.wxml"/>
+
+<view class="wrap">
+  <template wx:if="{{loading}}" is="loading"/>
+  <template wx:elif="{{!logged}}" is="empty" data="{{icon:'Heart',title:'登录查看收藏',hint:'把喜欢的食材留在这里',label:'微信登录',action:'login'}}"/>
+  <template wx:elif="{{error}}" is="empty" data="{{icon:'WifiOff',title:'收藏加载失败',label:'重试',action:'load'}}"/>
+  <block wx:else>
+    <block wx:if="{{products.length}}">
+      <view class="h2 space">喜欢的好物 <text class="muted">　{{products.length}} 件</text></view>
+      <template is="products" data="{{products,counts,favorite:true}}"/>
+    </block>
+    <template wx:else is="empty" data="{{icon:'Heart',title:'还没有收藏',hint:'点击商品详情右上角的爱心即可收藏',label:'去逛逛'}}"/>
+    <block wx:if="{{recommend.length}}">
+      <view class="h3 space gap">实惠之选</view>
+      <template is="products" data="{{products:recommend,counts,section:'recommend'}}"/>
+    </block>
+  </block>
+</view>

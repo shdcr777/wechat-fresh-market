@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/category",
+    "pages/favorites/favorites",
+    "pages/cart/cart",
+    "pages/profile/profile",
+    "pages/product/product",
+    "pages/address/address",
+    "pages/orders/orders",
+    "pages/checkout/checkout",
+    "pages/order/order",
+    "pages/history/history",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundColor": "#f6f8f6",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "生鲜超市",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#68766e",
+    "selectedColor": "#10805a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/ui/House.png",
+        "selectedIconPath": "images/ui/HouseOn.png"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "分类",
+        "iconPath": "images/ui/LayoutGrid.png",
+        "selectedIconPath": "images/ui/LayoutGridOn.png"
+      },
+      {
+        "pagePath": "pages/favorites/favorites",
+        "text": "收藏",
+        "iconPath": "images/ui/Heart.png",
+        "selectedIconPath": "images/ui/HeartOn.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "images/ui/ShoppingCart.png",
+        "selectedIconPath": "images/ui/ShoppingCartOn.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/ui/UserRound.png",
+        "selectedIconPath": "images/ui/UserRoundOn.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,11 @@
+<import src="../../lib/ui.wxml"/>
+
+<view class="wrap">
+  <template wx:if="{{loading}}" is="loading"/>
+  <template wx:elif="{{error}}" is="empty" data="{{icon:'WifiOff',title:'商品加载失败',label:'重试',action:'onShow'}}"/>
+  <block wx:elif="{{products.length}}">
+    <view class="between space"><view class="h3">最近浏览</view><button class="muted" bindtap="clear">清空记录</button></view>
+    <template is="products" data="{{products,counts}}"/>
+  </block>
+  <template wx:else is="empty" data="{{icon:'Leaf',title:'暂无浏览记录',label:'去逛逛'}}"/>
+</view>

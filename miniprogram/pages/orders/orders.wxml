@@ -1,0 +1,22 @@
+<import src="../../lib/ui.wxml"/>
+
+<view class="wrap">
+  <view class="panel pad" wx:for="{{orders}}" wx:key="_id" bindtap="go" data-page="order" data-id="{{item._id}}">
+    <view class="between"><text class="muted">{{item.time}}</text><text class="accent">{{item.statusText}}</text></view>
+    <view class="row gap">
+      <block wx:for="{{item.products}}" wx:for-item="p" wx:for-index="j" wx:key="_id">
+        <view wx:if="{{j<3}}" class="thumb"><template is="photo" data="{{p:p}}"/></view>
+      </block>
+      <text wx:if="{{item.products.length>3}}" class="muted">+{{item.products.length-3}}</text>
+    </view>
+    <view class="between rule">
+      <text class="muted">共 {{item.count}} 件</text>
+      <view>合计　<text class="price">¥{{item.amount}}</text><image class="mini" src="/images/ui/ChevronRightGray.png"/></view>
+    </view>
+  </view>
+  <button wx:if="{{error}}" class="secondary" bindtap="retry">加载失败，点击重试</button>
+  <view wx:elif="{{loading}}" class="end">正在加载订单…</view>
+  <template wx:elif="{{!orders.length}}" is="empty" data="{{icon:'PackageOpen',title:'还没有订单',label:'去逛逛'}}"/>
+  <button wx:elif="{{more}}" class="end" bindtap="retry">加载更多</button>
+  <view wx:else class="end">已展示全部订单</view>
+</view>

@@ -1,0 +1,36 @@
+<import src="ui.wxml"/>
+<template name="search">
+  <view class="search-bar row">
+    <view class="search-input row grow">
+      <image class="icon" src="/images/ui/SearchGray.png"/>
+      <input class="grow" value="{{draft}}" placeholder="搜索水果、蔬菜、肉蛋等" confirm-type="search" bindconfirm="search" bindfocus="start" bindinput="input" maxlength="40"/>
+      <view wx:if="{{draft || keyword}}" class="clear center" bindtap="clear"><image class="mini" src="/images/ui/XGray.png"/></view>
+      <button class="search-btn" bindtap="search">搜索</button>
+    </view>
+    <button wx:if="{{searching}}" class="cancel" bindtap="cancel">取消</button>
+  </view>
+  <view wx:if="{{searching && history.length}}" class="history">
+    <view class="between space"><text class="name">最近搜索</text><image class="icon" src="/images/ui/Trash2Gray.png" bindtap="clearHistory"/></view>
+    <view class="chips">
+      <button wx:for="{{history}}" wx:key="*this" class="chip ellipsis" bindtap="search" data-term="{{item}}">{{item}}</button>
+    </view>
+  </view>
+</template>
+<template name="sorter">
+  <view class="row sorter">
+    <button bindtap="sortBy" class="{{!sort?'active':''}}">综合</button>
+    <button bindtap="sortBy" data-price="yes" class="{{sort?'active':''}}">价格 {{sort==='asc'?'↑':sort==='desc'?'↓':'↕'}}</button>
+  </view>
+</template>
+<template name="results">
+  <template wx:if="{{products.length}}" is="products" data="{{products,counts,listMode:!home}}"/>
+  <template wx:elif="{{loading}}" is="loading"/>
+  <template wx:elif="{{error}}" is="empty" data="{{title:'商品加载失败',icon:'WifiOff',action:'retry',label:'重新加载'}}"/>
+  <template wx:elif="{{keyword}}" is="empty" data="{{title:'没有找到相关商品',icon:'Search',action:'clear',label:'查看全部商品'}}"/>
+  <template wx:else is="empty" data="{{title:'暂时没有在售商品',action:'retry',label:'刷新看看'}}"/>
+  <view wx:if="{{products.length}}" class="end">
+    <button wx:if="{{error}}" bindtap="retryMore">加载失败，点此重试</button>
+    <button wx:elif="{{more}}" bindtap="next">{{loading?'加载中…':'加载更多'}}</button>
+    <text wx:else>已展示全部商品</text>
+  </view>
+</template>

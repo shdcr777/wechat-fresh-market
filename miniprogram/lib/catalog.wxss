@@ -1,0 +1,12 @@
+.search-bar { padding:16rpx 26rpx; background:white }
+.search-input { background:#f0f5f1; border-radius:48rpx; padding:8rpx 8rpx 8rpx 22rpx }
+.search-input input { height:62rpx; margin:0 10rpx; font-size:27rpx }
+.search-input .icon { width:34rpx; height:34rpx }
+button.search-btn { line-height:62rpx; font-size:27rpx; background:#10845a; color:white; border-radius:40rpx; width:118rpx }
+button.cancel { padding-left:16rpx; font-size:26rpx }
+.clear { width:52rpx; height:60rpx }
+.history { position:absolute; z-index:8; left:0; right:0; padding:20rpx 30rpx; background:white; box-shadow:0 18rpx 20rpx rgba(21,56,35,.06) }
+.chips { display:flex; flex-wrap:wrap }
+button.chip { background:#f4f6f4; border-radius:50rpx; padding:10rpx 24rpx; font-size:26rpx; margin:0 16rpx 14rpx 0; max-width:100% }
+.sorter button { font-size:26rpx; color:#707d75; margin-left:32rpx; line-height:72rpx }
+.sorter button.active { color:#0b7950; font-weight:600 }

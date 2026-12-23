@@ -1,0 +1,6 @@
+.field { padding:26rpx 0 }
+.field + .field { border-top:1rpx solid #eef1ed }
+.field input,.field picker { flex:1; margin-left:28rpx; text-align:right }
+.field picker view { justify-content:flex-end }
+.rule button { padding:4rpx 12rpx }
+.danger { margin-left:30rpx }

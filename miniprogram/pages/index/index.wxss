@@ -1,0 +1,16 @@
+@import "../../lib/catalog.wxss";
+.location { background:white; padding:16rpx 28rpx 2rpx; font-size:29rpx; font-weight:600 }
+.location text { max-width:85%; margin:0 8rpx }
+.sticky { position:sticky; top:0; z-index:6 }
+.home { padding:12rpx 26rpx 30rpx; background:linear-gradient(#fff 0,#fff 450rpx,#f6f8f6 580rpx) }
+.hero { position:relative; height:248rpx; border-radius:30rpx; overflow:hidden; background:#e1efdb }
+.hero-copy { position:absolute; left:38rpx; top:36rpx; color:#12472e }
+.kicker { font-size:18rpx; font-weight:bold; letter-spacing:4rpx; color:#487758 }
+.hero-title { font-weight:800; font-size:53rpx; letter-spacing:2rpx; margin:2rpx 0 14rpx }
+.hero-link { display:inline-flex; padding:9rpx 17rpx 9rpx 22rpx; font-size:24rpx; background:rgba(255,255,255,.85); font-weight:600; border-radius:40rpx }
+.hero-link image { margin-left:8rpx }
+.quick { margin:32rpx -10rpx 18rpx; font-size:25rpx }
+.circle { width:96rpx; height:96rpx; margin:0 auto 12rpx; border-radius:36rpx; background:#e5f5ed }
+.circle image { width:56rpx; height:56rpx }
+.section { padding:14rpx 0 }
+.section .icon { margin-right:10rpx; width:44rpx; height:44rpx }

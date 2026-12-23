@@ -1,0 +1,42 @@
+<import src="../../lib/ui.wxml"/>
+
+<template wx:if="{{loading}}" is="loading"/>
+<template wx:elif="{{!product}}" is="empty" data="{{title:'暂时无法查看商品',label:'重新加载',action:'load'}}"/>
+<view wx:else class="with-dock">
+  <view class="gallery">
+    <swiper wx:if="{{photos.length}}" indicator-dots="{{photos.length>1}}" indicator-active-color="#10845a" class="gallery">
+      <swiper-item wx:for="{{photos}}" wx:key="*this">
+        <image class="photo" src="{{item}}" mode="aspectFill" data-index="{{index}}" data-src="{{item}}" bindtap="preview" binderror="imageFail"/>
+      </swiper-item>
+    </swiper>
+    <view wx:else class="photo center"><image class="symbol" src="/images/ui/LeafEmpty.png"/></view>
+    <button class="unfav center" bindtap="favorite" aria-label="{{favoriteId?'取消收藏':'收藏'}}">
+      <image class="icon" src="/images/ui/{{favoriteId?'HeartOn':'HeartGray'}}.png"/>
+    </button>
+  </view>
+  <view class="wrap info">
+    <view class="panel pad">
+      <view class="between space">
+        <view><text class="price">¥{{product.priceText}}</text><text class="muted"> / {{product.unit || '件'}}</text></view>
+        <text class="muted">{{product.unavailable || (product.stock!=null?'库存 '+product.stock:'在售')}}</text>
+      </view>
+      <view class="h2">{{product.name}}</view>
+      <view wx:if="{{product.tags.length}}" class="gap"><text class="label" wx:for="{{product.tags}}" wx:key="*this">{{item}}</text></view>
+    </view>
+    <view class="panel pad">
+      <view class="h3 space">商品信息</view>
+      <view wx:if="{{product.origin}}" class="desc">产地　{{product.origin}}</view>
+      <view class="desc">规格　{{product.unit || '件'}}</view>
+      <view class="desc gap" wx:if="{{product.desc}}">{{product.desc}}</view>
+      <view wx:if="{{product.tips}}" class="rule"><view class="name space">食用与保存</view><view class="desc">{{product.tips}}</view></view>
+    </view>
+  </view>
+  <view class="dock">
+    <button class="cart" bindtap="go" data-page="cart">
+      <image class="icon" src="/images/ui/ShoppingCartOn.png"/>
+      <view>购物车</view><text wx:if="{{cartCount}}" class="badge">{{cartCount}}</text>
+    </button>
+    <button class="soft grow" disabled="{{!!product.unavailable}}" bindtap="add">加入购物车</button>
+    <button class="primary grow" disabled="{{!!product.unavailable}}" bindtap="buy">{{product.unavailable || '立即购买'}}</button>
+  </view>
+</view>
